@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas </title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #071b30, #123d35, #071b30);
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.lights {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    border-top: 4px solid #244f36;
+}
+
+.light {
+    width: 13px;
+    height: 23px;
+    border-radius: 50%;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; filter: brightness(1.6); }
+}
+
+main {
+    padding: 35px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    color: #ffdc80;
+    text-shadow: 0 0 25px #ffb80088;
+    animation: appear 2s ease;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin: 15px auto;
+    max-width: 550px;
+    line-height: 1.6;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tree {
+    position: relative;
+    width: 260px;
+    height: 300px;
+    margin: 30px auto;
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    color: gold;
+    z-index: 5;
+    text-shadow: 0 0 20px gold;
+    animation: shine 1.5s infinite alternate;
+}
+
+@keyframes shine {
+    to { filter: brightness(1.8); }
+}
+
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(110deg, #24894c, #07502d);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.b1 { top: 15px; width: 100px; height: 100px; z-index: 4; }
+.b2 { top: 65px; width: 155px; height: 110px; z-index: 3; }
+.b3 { top: 115px; width: 210px; height: 120px; z-index: 2; }
+.b4 { top: 165px; width: 260px; height: 115px; z-index: 1; }
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 45%;
+    width: 26px;
+    height: 40px;
+    background: #70452c;
+}
+
+.ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    z-index: 6;
+    box-shadow: 0 0 12px currentColor;
+    animation: glow 1s infinite alternate;
+}
+
+button {
+    background: linear-gradient(135deg, #b51d32, #e43842);
+    color: white;
+    border: 2px solid #ffdc80;
+    border-radius: 40px;
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#message {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ffdc80;
+    border-radius: 15px;
+    background: #ffffff15;
+    line-height: 1.7;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+footer {
+    padding: 25px;
+    color: #ffdc80;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights" id="lights"></div>
+
+<main>
+    <h1>Merry Christmas!</h1>
+    <p class="subtitle">
+        hope that ur Christmas is full of fun and love 
+    </p>
+
+    <div class="tree" id="tree">
+        <div class="star">★</div>
+        <div class="trunk"></div>
+        <div class="branch b4"></div>
+        <div class="branch b3"></div>
+        <div class="branch b2"></div>
+        <div class="branch b1"></div>
+    </div>
+
+    <button onclick="openGift()"> </button>
+
+    <div id="message" hidden>
+        <h2>merry christmas :)</h2>
+        <p>
+            i hope your Christmas feels alives and fot yhis incoming new year:)
+thanks for being part of this year. may this christmas bring u joy and happiness. <br>
+           goodluck for next year and do ur best !<br>
+            merry crhistmas, yel !
+        </p>
+    </div>
+</main>
+
+<footer>from gab✋</footer>
+
+<script>
+const colors = [
+    "#ff3344", "#ffdd55", "#55ff88",
+    "#55bbff", "#ff66cc"
+];
+
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 25; i++) {
+    const light = document.createElement("div");
+    light.className = "light";
+    light.style.background = colors[i % colors.length];
+    light.style.boxShadow = `0 0 15px ${colors[i % colors.length]}`;
+    light.style.animationDelay = `${i * .1}s`;
+    lights.appendChild(light);
+}
+
+const tree = document.getElementById("tree");
+
+for (let i = 0; i < 25; i++) {
+    const ornament = document.createElement("div");
+    const y = 55 + Math.random() * 205;
+    const spread = (y - 15) * .38;
+
+    ornament.className = "ornament";
+    ornament.style.top = y + "px";
+    ornament.style.left =
+        (130 + (Math.random() * 2 - 1) * spread) + "px";
+    ornament.style.background = colors[i % colors.length];
+    ornament.style.color = colors[i % colors.length];
+    ornament.style.animationDelay = `${Math.random()}s`;
+
+    tree.appendChild(ornament);
+}
+
+for (let i = 0; i < 65; i++) {
+    const snow = document.createElement("span");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 8 + Math.random() * 18 + "px";
+    snow.style.opacity = .3 + Math.random() * .7;
+    snow.style.animationDuration = 5 + Math.random() * 10 + "s";
+    snow.style.animationDelay = -Math.random() * 15 + "s";
+    document.body.appendChild(snow);
+}
+
+function openGift() {
+    const message = document.getElementById("message");
+    message.hidden = !message.hidden;
+}
+</script>
+
+</body>
+</html>
